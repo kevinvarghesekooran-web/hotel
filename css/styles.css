@@ -627,6 +627,34 @@ img {
   border: 1px solid #b5dec7;
 }
 
+/* Tables & KPI Cards */
+.kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 1.25rem;
+  margin-bottom: 2rem;
+}
+
+.kpi-card {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius);
+  padding: 1.25rem;
+}
+
+.kpi-card .label {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+}
+
+.kpi-card .value {
+  font-family: var(--font-serif);
+  font-size: 2rem;
+  color: var(--accent-forest);
+  font-weight: 700;
+  margin-top: 0.25rem;
+}
+
 .table-wrap {
   overflow-x: auto;
   background: var(--bg-surface);
