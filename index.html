@@ -4,6 +4,9 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Aurelia Haven — Boutique Hotel</title>
+  <meta name="description" content="Aurelia Haven boutique hotel: interactive room tours, visual availability calendars, and seamless booking." />
+  <meta property="og:title" content="Aurelia Haven — Boutique Hotel" />
+  <meta property="og:description" content="Experience warm hospitality, interactive virtual room tours, visual availability calendars, and effortless booking." />
   <link rel="icon" href="my-app/app/favicon.ico" />
   <link rel="stylesheet" href="css/base-tokens.css" />
   <link rel="stylesheet" href="css/base-reset.css" />
@@ -12,6 +15,8 @@
   <link rel="stylesheet" href="css/component-buttons.css" />
   <link rel="stylesheet" href="css/component-cards.css" />
   <link rel="stylesheet" href="css/component-forms.css" />
+  <link rel="stylesheet" href="css/page-home.css" />
+  <link rel="stylesheet" href="css/component-walkthrough.css" />
 </head>
 <body>
   <header id="navbar" class="navbar"></header>
@@ -20,11 +25,9 @@
     <div class="hero-content">
       <div class="hero-badge">Boutique Sanctuary & Suites</div>
       <h1>Where Every Stay Feels Like Coming Home</h1>
-      <p>
-        Experience warm hospitality, serene garden suites, and effortless multi-client room booking at Aurelia Haven.
-      </p>
+      <p>Experience warm hospitality, interactive virtual room tours, visual availability calendars, and effortless booking.</p>
       <div class="hero-actions">
-        <a href="rooms.html" class="btn btn-primary">Explore Rooms</a>
+        <a href="rooms.html" id="exploreRoomsBtn" class="btn btn-primary">Explore Rooms</a>
         <a href="login.html" class="btn btn-outline" style="color:#fff; border-color:rgba(255,255,255,0.65);">Guest Sign In / Admin Portal</a>
       </div>
     </div>
@@ -32,35 +35,71 @@
 
   <main class="container">
     <div class="page-header" style="text-align:center;">
-      <h1>Crafted for Comfort & Calm</h1>
-      <p>Thoughtfully designed spaces with transparent live availability.</p>
+      <h2>Crafted for Comfort & Trust</h2>
+      <p>Every detail designed for a seamless guest and admin experience.</p>
     </div>
-
     <div class="grid-3">
-      <div class="card">
-        <h3>Warm Welcome</h3>
-        <p style="color:var(--text-muted); margin-top:0.4rem;">
-          Handcrafted interiors, organic linens, and personalized check-in/out times tailored to your schedule.
-        </p>
-      </div>
-      <div class="card">
-        <h3>Virtual Room Tours</h3>
-        <p style="color:var(--text-muted); margin-top:0.4rem;">
-          Click any room to watch an interactive multi-angle cinematic preview before making your reservation.
-        </p>
-      </div>
-      <div class="card">
-        <h3>Live Multi-Client Locking</h3>
-        <p style="color:var(--text-muted); margin-top:0.4rem;">
-          Once a guest books a room, those exact dates are immediately blocked so no double bookings can ever occur.
-        </p>
-      </div>
+      <div class="card"><h3>Angle-Switcher & Video Tours</h3><p style="color:var(--text-muted);">Jump between bedroom, bath, and view angles or play real MP4 room clips with full-screen zoom.</p></div>
+      <div class="card"><h3>Visual Calendar & Buffers</h3><p style="color:var(--text-muted);">See open nights in green and booked ranges in red—with a 3-hour turnover buffer between stays.</p></div>
+      <div class="card"><h3>Admin Timeline & Exports</h3><p style="color:var(--text-muted);">Track rooms on a 14-day Gantt timeline, export CSV reports, and reset demo data anytime.</p></div>
     </div>
   </main>
 
-  <footer>© 2026 Aurelia Haven Boutique Hotel. All rights reserved.</footer>
+  <!-- First-Person Video-Style Walkthrough Overlay (No Narration Text) -->
+  <div id="walkthroughOverlay" class="wt-overlay" aria-hidden="true">
+    <div class="wt-camera" id="wtCamera">
+      <!-- Real lobby photo moving forward in first-person perspective -->
+      <div class="wt-scene-bg"></div>
 
-  <script src="js/data.js"></script>
+      <!-- Optional real MP4 video: place assets/walkthrough.mp4 to automatically use it -->
+      <video id="wtVideo" class="wt-video" muted playsinline preload="auto">
+        <source src="assets/walkthrough.mp4" type="video/mp4" />
+      </video>
+
+      <!-- Warm golden entrance lighting & depth vignette -->
+      <div class="wt-lighting"></div>
+
+      <!-- Standing Reception Menu Card that becomes the Rooms page -->
+      <div class="wt-menu-wrap" aria-hidden="true">
+        <div class="wt-menu-stand">
+          <div class="wt-menu-card">
+            <div class="wt-menu-header">
+              <span class="wt-menu-crest">A</span>
+              <span class="wt-menu-title">Rooms &amp; Suites</span>
+            </div>
+            <div class="wt-menu-list">
+              <div class="wt-menu-row"><span>Garden Courtyard Suite</span><span>$185</span></div>
+              <div class="wt-menu-row"><span>Azure Horizon Deluxe</span><span>$220</span></div>
+              <div class="wt-menu-row"><span>Royal Timber Villa</span><span>$390</span></div>
+              <div class="wt-menu-row"><span>Velvet Penthouse</span><span>$540</span></div>
+            </div>
+          </div>
+          <div class="wt-menu-base"></div>
+        </div>
+      </div>
+
+      <!-- 3D Double Entrance Doors -->
+      <div class="wt-doors">
+        <div class="wt-door wt-door-left">
+          <div class="wt-door-panel"></div>
+          <div class="wt-door-handle"></div>
+        </div>
+        <div class="wt-door wt-door-right">
+          <div class="wt-door-panel"></div>
+          <div class="wt-door-handle"></div>
+        </div>
+      </div>
+
+      <!-- Seamless fade into rooms.html -->
+      <div class="wt-fade-veil"></div>
+    </div>
+
+    <button type="button" id="wtSkipBtn" class="wt-skip-btn" aria-label="Skip intro">Skip &rarr;</button>
+  </div>
+
+  <footer>© 2026 Aurelia Haven Boutique Hotel. All rights reserved.</footer>
+  <script src="js/storage.js"></script>
   <script>renderNavbar('home');</script>
+  <script src="js/walkthrough.js"></script>
 </body>
 </html>

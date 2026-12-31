@@ -1,0 +1,299 @@
+/* First-Person Hotel Entrance Video Walkthrough (No Text Captions) */
+.wt-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  background: #0d1210;
+  overflow: hidden;
+  display: none;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.wt-overlay.is-active {
+  display: block;
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.wt-camera {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  perspective: 1000px;
+  background: #141a18;
+}
+
+/* First-person moving hotel lobby photo (always visible behind doors) */
+.wt-scene-bg {
+  position: absolute;
+  inset: -6%;
+  background-image:
+    linear-gradient(180deg, rgba(14, 18, 16, 0.25) 0%, rgba(14, 18, 16, 0.15) 45%, rgba(10, 14, 12, 0.52) 100%),
+    url('https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&w=1800&q=85');
+  background-size: cover;
+  background-position: center 52%;
+  transform-origin: 50% 56%;
+  transform: scale(1.0);
+  will-change: transform;
+  z-index: 1;
+}
+
+/* Real MP4 video layer (hidden unless assets/walkthrough.mp4 loads) */
+.wt-video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: 2;
+  display: none;
+}
+
+.wt-overlay.has-video .wt-video {
+  display: block;
+}
+
+.wt-overlay.has-video .wt-scene-bg,
+.wt-overlay.has-video .wt-menu-wrap,
+.wt-overlay.has-video .wt-doors {
+  display: none;
+}
+
+/* Warm golden lighting vignette */
+.wt-lighting {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse at 50% 35%, rgba(255, 224, 150, 0.16) 0%, transparent 55%),
+    radial-gradient(ellipse at 50% 50%, transparent 45%, rgba(0, 0, 0, 0.52) 100%);
+  pointer-events: none;
+  z-index: 3;
+}
+
+/* Subtle first-person walking bob + dolly zoom into the reception menu card */
+.wt-overlay.is-active .wt-scene-bg {
+  animation: wtDollyLobby 3.9s cubic-bezier(0.28, 0.1, 0.22, 1) forwards;
+}
+
+@keyframes wtDollyLobby {
+  0%   { transform: scale(1.02) translate3d(0, 0, 0); }
+  24%  { transform: scale(1.12) translate3d(0, -0.6%, 0); }
+  40%  { transform: scale(1.26) translate3d(0, 0.5%, 0); }
+  56%  { transform: scale(1.44) translate3d(0, -0.8%, 0); }
+  72%  { transform: scale(1.66) translate3d(0, 0.4%, 0); }
+  100% { transform: scale(2.05) translate3d(0, -2.2%, 0); }
+}
+
+/* Reception Menu Card zooms directly toward the viewer */
+.wt-menu-wrap {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 4;
+  pointer-events: none;
+}
+
+.wt-menu-stand {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  transform: translateY(10vh) scale(0.32);
+  opacity: 0;
+  will-change: transform, opacity;
+}
+
+.wt-overlay.is-active .wt-menu-stand {
+  animation: wtApproachMenu 3.9s cubic-bezier(0.32, 0.08, 0.2, 1) forwards;
+}
+
+@keyframes wtApproachMenu {
+  0%   { transform: translateY(10vh) scale(0.30); opacity: 0; }
+  22%  { transform: translateY(9vh) scale(0.36); opacity: 0.92; }
+  58%  { transform: translateY(4vh) scale(0.72); opacity: 1; }
+  100% { transform: translateY(0) scale(3.4); opacity: 1; }
+}
+
+.wt-menu-card {
+  width: 240px;
+  background: #faf7f2;
+  color: #1f1b18;
+  border: 2.5px solid #c9a154;
+  border-radius: 12px;
+  padding: 0.9rem 1rem;
+  box-shadow: 0 22px 48px rgba(0, 0, 0, 0.58), 0 0 32px rgba(209, 167, 86, 0.3);
+  text-align: center;
+}
+
+.wt-menu-header {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  border-bottom: 1px solid #dfd3bf;
+  padding-bottom: 0.45rem;
+  margin-bottom: 0.45rem;
+}
+
+.wt-menu-crest {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: #243b35;
+  color: #e6c477;
+  font-family: var(--font-serif);
+  font-weight: 700;
+  font-size: 0.85rem;
+  margin-bottom: 0.25rem;
+}
+
+.wt-menu-title {
+  font-family: var(--font-serif);
+  font-size: 1rem;
+  font-weight: 700;
+  color: #243b35;
+}
+
+.wt-menu-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.28rem;
+  font-size: 0.68rem;
+  color: #3f3831;
+}
+
+.wt-menu-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding-bottom: 0.18rem;
+  border-bottom: 1px dotted #e2d8c7;
+}
+
+.wt-menu-row span:last-child {
+  font-weight: 700;
+  color: #9c7630;
+}
+
+.wt-menu-base {
+  width: 110px;
+  height: 8px;
+  background: linear-gradient(180deg, #b68d40 0%, #7d5d22 100%);
+  border-radius: 0 0 6px 6px;
+  box-shadow: 0 8px 18px rgba(0, 0, 0, 0.55);
+}
+
+/* 3D Double Entrance Doors swinging open */
+.wt-doors {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  transform-style: preserve-3d;
+  z-index: 6;
+  pointer-events: none;
+}
+
+.wt-door {
+  position: relative;
+  width: 50%;
+  height: 100%;
+  background: linear-gradient(160deg, #1f332e 0%, #14221e 65%, #0e1815 100%);
+  border: 3px solid #2d4740;
+  box-shadow: inset 0 0 60px rgba(0, 0, 0, 0.55);
+  display: flex;
+  align-items: center;
+  backface-visibility: hidden;
+  will-change: transform;
+}
+
+.wt-door-left {
+  transform-origin: left center;
+  justify-content: flex-end;
+  border-right: 2px solid #b68d40;
+}
+
+.wt-door-right {
+  transform-origin: right center;
+  justify-content: flex-start;
+  border-left: 2px solid #b68d40;
+}
+
+.wt-door-panel {
+  position: absolute;
+  inset: 9% 12%;
+  border: 2px solid rgba(182, 141, 64, 0.42);
+  border-radius: 4px;
+}
+
+.wt-door-handle {
+  width: 14px;
+  height: 92px;
+  margin: 0 28px;
+  border-radius: 999px;
+  background: linear-gradient(180deg, #e7c578 0%, #a98033 100%);
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.5);
+  z-index: 2;
+}
+
+.wt-overlay.is-active .wt-door-left {
+  animation: wtOpenLeft 1.2s cubic-bezier(0.22, 0.61, 0.36, 1) forwards;
+}
+
+.wt-overlay.is-active .wt-door-right {
+  animation: wtOpenRight 1.2s cubic-bezier(0.22, 0.61, 0.36, 1) forwards;
+}
+
+@keyframes wtOpenLeft {
+  0%   { transform: rotateY(0deg); }
+  100% { transform: rotateY(-104deg); }
+}
+
+@keyframes wtOpenRight {
+  0%   { transform: rotateY(0deg); }
+  100% { transform: rotateY(104deg); }
+}
+
+/* Soft cream transition veil right into rooms.html */
+.wt-fade-veil {
+  position: absolute;
+  inset: 0;
+  background: var(--bg-cream, #faf7f2);
+  opacity: 0;
+  pointer-events: none;
+  z-index: 8;
+}
+
+.wt-overlay.is-active .wt-fade-veil {
+  animation: wtFadeIntoPage 0.6s ease 3.35s forwards;
+}
+
+@keyframes wtFadeIntoPage {
+  0%   { opacity: 0; }
+  100% { opacity: 1; }
+}
+
+.wt-skip-btn {
+  position: fixed;
+  top: 22px;
+  right: 26px;
+  padding: 0.45rem 0.95rem;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.45);
+  background: rgba(18, 24, 22, 0.6);
+  color: #fff;
+  font-size: 0.82rem;
+  font-weight: 600;
+  cursor: pointer;
+  z-index: 10;
+  backdrop-filter: blur(6px);
+}
+
+.wt-skip-btn:hover {
+  background: rgba(182, 141, 64, 0.9);
+  border-color: transparent;
+}
