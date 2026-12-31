@@ -1,0 +1,57 @@
+/* Shared App Shell: Navbar, Container, Page Headers & Footer */
+.navbar {
+  background: rgba(250, 247, 242, 0.96);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--border-color);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  padding: 0.9rem 5%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+:root[data-theme="dark"] .navbar {
+  background: rgba(18, 21, 20, 0.94);
+}
+
+.brand {
+  font-family: var(--font-serif);
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--accent-forest);
+  letter-spacing: 0.5px;
+}
+.brand span { color: var(--accent-gold); }
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+  flex-wrap: wrap;
+}
+.nav-links a {
+  font-size: 0.95rem;
+  font-weight: 500;
+  color: var(--text-muted);
+  transition: color 0.2s;
+}
+.nav-links a:hover, .nav-links a.active { color: var(--accent-forest); }
+.nav-links a.btn-primary, .nav-links a.btn-primary:hover { color: #fff; }
+:root[data-theme="dark"] .nav-links a.btn-primary,
+:root[data-theme="dark"] .nav-links a.btn-primary:hover { color: #121514; }
+
+.container { width: 90%; max-width: 1240px; margin: 0 auto; padding: 2.5rem 0; flex: 1; }
+.page-header { margin-bottom: 1.75rem; }
+.page-header h1 { font-family: var(--font-serif); font-size: 2.15rem; color: var(--accent-forest); margin-bottom: 0.35rem; }
+.page-header p { color: var(--text-muted); }
+
+footer {
+  text-align: center;
+  padding: 1.5rem;
+  border-top: 1px solid var(--border-color);
+  color: var(--text-muted);
+  font-size: 0.88rem;
+  margin-top: auto;
+}

@@ -1,0 +1,53 @@
+/* Design Tokens: Light (default) & Dark themes */
+:root {
+  --bg-cream: #faf7f2;
+  --bg-surface: #ffffff;
+  --bg-sand: #f1ebe1;
+  --text-dark: #1f1b18;
+  --text-muted: #665e55;
+  --accent-gold: #b68d40;
+  --accent-gold-hover: #9c7630;
+  --accent-forest: #243b35;
+  --accent-forest-hover: #1a2c27;
+  --danger: #b9382c;
+  --danger-bg: #fcebea;
+  --success: #246b47;
+  --success-bg: #e7f6ee;
+  --warning: #9a6700;
+  --warning-bg: #fff8e1;
+  --border-color: #e3dbd0;
+  --shadow-sm: 0 2px 8px rgba(31, 27, 24, 0.06);
+  --shadow-md: 0 10px 30px rgba(31, 27, 24, 0.09);
+  --radius: 12px;
+  --radius-sm: 8px;
+  --font-serif: 'Georgia', 'Times New Roman', serif;
+  --font-sans: 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, sans-serif;
+
+  /* Hero background (change URL, gradient, or solid color here) */
+  --hero-bg: linear-gradient(rgba(20, 30, 27, 0.35), rgba(20, 30, 27, 0.45)),
+    url('https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&w=1600&q=80') center/cover no-repeat;
+}
+
+:root[data-theme="dark"] {
+  --bg-cream: #121514;
+  --bg-surface: #1b201e;
+  --bg-sand: #242b28;
+  --text-dark: #f2efe9;
+  --text-muted: #b5aea4;
+  --accent-gold: #d1a756;
+  --accent-gold-hover: #dfb86a;
+  --accent-forest: #8fc4b3;
+  --accent-forest-hover: #a7d4c6;
+  --danger: #f28b82;
+  --danger-bg: #3b1d1c;
+  --success: #7fd1a5;
+  --success-bg: #183326;
+  --warning: #f6c96b;
+  --warning-bg: #362b12;
+  --border-color: #2f3834;
+  --shadow-sm: 0 2px 10px rgba(0, 0, 0, 0.35);
+  --shadow-md: 0 12px 32px rgba(0, 0, 0, 0.5);
+
+  --hero-bg: linear-gradient(rgba(8, 12, 24, 0.72), rgba(6, 10, 18, 0.84)),
+    url('https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&w=1600&q=80') center/cover no-repeat;
+}

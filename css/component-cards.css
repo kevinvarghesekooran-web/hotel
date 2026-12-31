@@ -1,0 +1,97 @@
+/* Reusable Cards & Badges */
+.card { background: var(--bg-surface); border: 1px solid var(--border-color); border-radius: var(--radius); padding: 1.5rem; box-shadow: var(--shadow-sm); transition: transform 0.2s ease, box-shadow 0.2s ease; }
+.card:hover { transform: translateY(-3px); box-shadow: var(--shadow-md, 0 8px 20px rgba(0, 0, 0, 0.08)); }
+.card h3 { font-family: var(--font-serif); color: var(--accent-forest); margin-bottom: 0.5rem; }
+
+.user-pill { background: var(--bg-sand); padding: 0.3rem 0.75rem; border-radius: 999px; font-size: 0.82rem; font-weight: 600; color: var(--accent-forest); }
+.status-pill { display: inline-block; padding: 0.22rem 0.65rem; border-radius: 999px; font-size: 0.78rem; font-weight: 700; }
+.status-confirmed, .status-available { background: var(--success-bg); color: var(--success); }
+.status-cancelled, .status-booked { background: var(--danger-bg); color: var(--danger); }
+
+.kpi-card { background: var(--bg-surface); border: 1px solid var(--border-color); border-radius: var(--radius); padding: 1.25rem; }
+.kpi-card .label { font-size: 0.85rem; color: var(--text-muted); }
+.kpi-card .value { font-family: var(--font-serif); font-size: 2rem; color: var(--accent-forest); font-weight: 700; margin-top: 0.25rem; }
+
+@keyframes skeletonShimmer {
+  0% { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
+}
+
+.skeleton {
+  background: linear-gradient(90deg, var(--bg-sand) 25%, var(--border-color) 50%, var(--bg-sand) 75%);
+  background-size: 200% 100%;
+  animation: skeletonShimmer 1.4s ease-in-out infinite;
+  border-radius: var(--radius-sm);
+}
+
+.skeleton-card {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius);
+  padding: 1.25rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.skeleton-media { height: 180px; width: 100%; border-radius: var(--radius-sm); }
+.skeleton-line { height: 14px; width: 100%; }
+.skeleton-line.short { width: 55%; }
+
+.empty-state,
+.error-state {
+  text-align: center;
+  padding: 3rem 1.5rem;
+  background: var(--bg-surface);
+  border: 1px dashed var(--border-color);
+  border-radius: var(--radius);
+  margin: 1.5rem 0;
+}
+
+.empty-state-icon,
+.error-state-icon {
+  font-size: 2.25rem;
+  margin-bottom: 0.75rem;
+  display: block;
+}
+
+.empty-state h3,
+.error-state h3 {
+  font-family: var(--font-serif);
+  color: var(--accent-forest);
+  margin-bottom: 0.4rem;
+}
+
+.empty-state p,
+.error-state p {
+  color: var(--text-muted);
+  max-width: 420px;
+  margin: 0 auto 1.25rem;
+}
+
+.toast-container {
+  position: fixed;
+  bottom: 1.5rem;
+  right: 1.5rem;
+  z-index: 9999;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  pointer-events: none;
+}
+
+.toast {
+  background: var(--accent-forest);
+  color: #fff;
+  padding: 0.75rem 1.2rem;
+  border-radius: var(--radius-sm);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.18);
+  font-size: 0.9rem;
+  font-weight: 500;
+  pointer-events: auto;
+  animation: fadeSlideUp 0.25s ease-out both;
+}
+
+.toast.toast-error {
+  background: var(--danger);
+}

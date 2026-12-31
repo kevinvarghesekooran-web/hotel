@@ -1,0 +1,53 @@
+/* Reusable Form Controls, Tabs, Filter Bars & Alerts */
+.form-group { margin-bottom: 0.9rem; }
+.form-group label { display: block; font-size: 0.85rem; font-weight: 600; margin-bottom: 0.3rem; }
+.form-control { width: 100%; padding: 0.6rem 0.8rem; border: 1px solid var(--border-color); border-radius: var(--radius-sm); font-size: 0.93rem; background: var(--bg-surface); color: var(--text-dark); }
+.form-control:hover:not(:disabled) { border-color: var(--text-muted); }
+.form-control:focus-visible { outline: 2px solid var(--accent-gold); outline-offset: 2px; border-color: var(--accent-gold); }
+.form-control:disabled { opacity: 0.55; cursor: not-allowed; background: var(--bg-sand); }
+
+input[type="checkbox"],
+input[type="radio"] {
+  accent-color: var(--accent-gold);
+  cursor: pointer;
+  transition: transform 0.15s ease;
+}
+
+input[type="checkbox"]:active,
+input[type="radio"]:active {
+  transform: scale(0.9);
+}
+
+.form-control.is-invalid {
+  border-color: var(--danger);
+}
+
+.field-error {
+  color: var(--danger);
+  font-size: 0.8rem;
+  margin-top: 0.3rem;
+  display: block;
+}
+
+.filter-bar {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius);
+  padding: 1.2rem;
+  margin-bottom: 1.75rem;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+  gap: 1rem;
+  align-items: end;
+}
+
+.tabs { display: flex; gap: 0.5rem; background: var(--bg-sand); padding: 0.3rem; border-radius: var(--radius-sm); margin-bottom: 1.5rem; }
+.tab-btn { flex: 1; border: none; background: transparent; padding: 0.55rem; font-weight: 600; color: var(--text-muted); border-radius: 6px; cursor: pointer; }
+.tab-btn.active { background: var(--bg-surface); color: var(--accent-forest); box-shadow: var(--shadow-sm); }
+
+.alert { padding: 0.7rem 0.95rem; border-radius: var(--radius-sm); font-size: 0.86rem; margin-bottom: 0.9rem; display: none; }
+.alert.show { display: block; }
+.alert-error { background: var(--danger-bg); color: var(--danger); border: 1px solid #f2c0ba; }
+.alert-success { background: var(--success-bg); color: var(--success); border: 1px solid #b5dec7; }
+.alert-warn { background: var(--warning-bg); color: var(--warning); border: 1px solid #ffe08a; }
+.hint-box { background: var(--bg-sand); padding: 0.75rem 0.9rem; border-radius: var(--radius-sm); font-size: 0.82rem; color: var(--text-muted); margin-top: 1.25rem; }
