@@ -1,0 +1,7 @@
+/* Admin Timeline & Action Bar */
+.timeline-wrap { overflow-x: auto; background: var(--bg-surface); border: 1px solid var(--border-color); border-radius: var(--radius); margin-bottom: 2.5rem; }
+.timeline-table th, .timeline-table td { text-align: center; padding: 0.45rem 0.35rem; font-size: 0.78rem; min-width: 46px; }
+.timeline-table th.room-col, .timeline-table td.room-col { text-align: left; min-width: 190px; padding-left: 0.9rem; font-weight: 600; position: sticky; left: 0; background: var(--bg-surface); }
+.tl-cell-booked { background: var(--danger-bg); color: var(--danger); font-weight: 700; }
+.tl-cell-free { background: var(--success-bg); color: var(--success); }
+.admin-actions-bar { display: flex; gap: 0.75rem; flex-wrap: wrap; margin-bottom: 1.5rem; }

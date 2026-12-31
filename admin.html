@@ -4,6 +4,9 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Admin Dashboard — Aurelia Haven</title>
+  <meta name="description" content="Aurelia Haven admin dashboard: 14-day room timeline, booking management, and CSV exports." />
+  <meta property="og:title" content="Admin Dashboard — Aurelia Haven" />
+  <meta property="og:description" content="Manage rooms, reservations, and timelines at Aurelia Haven." />
   <link rel="icon" href="my-app/app/favicon.ico" />
   <link rel="stylesheet" href="css/base-tokens.css" />
   <link rel="stylesheet" href="css/base-reset.css" />
@@ -13,6 +16,7 @@
   <link rel="stylesheet" href="css/component-cards.css" />
   <link rel="stylesheet" href="css/component-forms.css" />
   <link rel="stylesheet" href="css/component-tables.css" />
+  <link rel="stylesheet" href="css/page-admin.css" />
 </head>
 <body>
   <header id="navbar" class="navbar"></header>
@@ -20,36 +24,37 @@
   <main class="container">
     <div class="page-header">
       <h1>Admin Dashboard</h1>
-      <p>Monitor live bookings, revenue, client directory, and room inventory.</p>
+      <p>Monitor live bookings, 14-day room timeline, client directory, and export CSV reports.</p>
+    </div>
+
+    <div class="admin-actions-bar">
+      <button id="exportBookingsBtn" class="btn btn-forest btn-sm">Export Bookings CSV</button>
+      <button id="exportClientsBtn" class="btn btn-outline btn-sm">Export Clients CSV</button>
+      <button id="resetDemoBtn" class="btn btn-danger btn-sm">Reset Demo Data</button>
     </div>
 
     <div class="kpi-grid">
-      <div class="kpi-card">
-        <div class="label">Total Confirmed Revenue</div>
-        <div id="kpiRevenue" class="value">$0</div>
-      </div>
-      <div class="kpi-card">
-        <div class="label">Active Bookings</div>
-        <div id="kpiBookings" class="value">0</div>
-      </div>
-      <div class="kpi-card">
-        <div class="label">Registered Guests</div>
-        <div id="kpiClients" class="value">0</div>
-      </div>
-      <div class="kpi-card">
-        <div class="label">Total Rooms</div>
-        <div id="kpiRooms" class="value">0</div>
-      </div>
+      <div class="kpi-card"><div class="label">Confirmed Revenue</div><div id="kpiRevenue" class="value">$0</div></div>
+      <div class="kpi-card"><div class="label">Active Bookings</div><div id="kpiBookings" class="value">0</div></div>
+      <div class="kpi-card"><div class="label">Registered Guests</div><div id="kpiClients" class="value">0</div></div>
+      <div class="kpi-card"><div class="label">Total Rooms</div><div id="kpiRooms" class="value">0</div></div>
     </div>
 
-    <div class="page-header" style="margin-bottom:1rem;">
+    <div class="page-header" style="margin-bottom:0.75rem;">
+      <h2 style="font-family:var(--font-serif); color:var(--accent-forest);">Room Timeline (Jan 1 – Jan 14, 2027)</h2>
+    </div>
+    <div class="timeline-wrap">
+      <table class="timeline-table">
+        <thead id="timelineHead"></thead>
+        <tbody id="timelineBody"></tbody>
+      </table>
+    </div>
+
+    <div class="page-header" style="margin-bottom:0.75rem;">
       <h2 style="font-family:var(--font-serif); color:var(--accent-forest);">Bookings History</h2>
     </div>
     <div class="filter-bar" style="margin-bottom:1rem;">
-      <div class="form-group" style="margin:0;">
-        <label for="adminSearch">Search Guest / Room / ID</label>
-        <input type="text" id="adminSearch" class="form-control" placeholder="Search bookings..." />
-      </div>
+      <div class="form-group" style="margin:0;"><label for="adminSearch">Search Guest / Room / ID</label><input type="text" id="adminSearch" class="form-control" placeholder="Search bookings..." /></div>
       <div class="form-group" style="margin:0;">
         <label for="adminStatusFilter">Status</label>
         <select id="adminStatusFilter" class="form-control">
@@ -62,63 +67,36 @@
 
     <div class="table-wrap" style="margin-bottom:2.5rem;">
       <table>
-        <thead>
-          <tr>
-            <th>Booking ID</th>
-            <th>Guest</th>
-            <th>Room</th>
-            <th>Dates & Times</th>
-            <th>Total</th>
-            <th>Status</th>
-            <th>Action</th>
-          </tr>
-        </thead>
+        <thead><tr><th>Booking ID</th><th>Guest</th><th>Room</th><th>Dates & Times</th><th>Total</th><th>Status</th><th>Action</th></tr></thead>
         <tbody id="adminBookingsBody"></tbody>
       </table>
     </div>
 
-    <div class="page-header" style="margin-bottom:1rem;">
+    <div class="page-header" style="margin-bottom:0.75rem;">
       <h2 style="font-family:var(--font-serif); color:var(--accent-forest);">Client Directory</h2>
     </div>
     <div class="table-wrap" style="margin-bottom:2.5rem;">
       <table>
-        <thead>
-          <tr>
-            <th>Client ID</th>
-            <th>Name</th>
-            <th>Email</th>
-            <th>Phone</th>
-            <th>Joined</th>
-            <th>Total Bookings</th>
-          </tr>
-        </thead>
+        <thead><tr><th>Client ID</th><th>Name</th><th>Email</th><th>Phone</th><th>Joined</th><th>Total Bookings</th></tr></thead>
         <tbody id="adminClientsBody"></tbody>
       </table>
     </div>
 
-    <div class="page-header" style="margin-bottom:1rem;">
+    <div class="page-header" style="margin-bottom:0.75rem;">
       <h2 style="font-family:var(--font-serif); color:var(--accent-forest);">Room Inventory</h2>
     </div>
     <div class="table-wrap">
       <table>
-        <thead>
-          <tr>
-            <th>Room ID</th>
-            <th>Room Name</th>
-            <th>Category</th>
-            <th>Rate</th>
-            <th>Capacity</th>
-            <th>Active Bookings</th>
-          </tr>
-        </thead>
+        <thead><tr><th>Room ID</th><th>Room Name</th><th>Category</th><th>Rate</th><th>Capacity</th><th>Active Bookings</th></tr></thead>
         <tbody id="adminRoomsBody"></tbody>
       </table>
     </div>
   </main>
 
   <footer>© 2026 Aurelia Haven Boutique Hotel.</footer>
-
-  <script src="js/data.js"></script>
+  <script src="js/storage.js"></script>
+  <script src="js/conflict.js"></script>
+  <script src="js/export.js"></script>
   <script src="js/admin.js"></script>
 </body>
 </html>
