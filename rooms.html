@@ -4,6 +4,9 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Rooms & Suites — Aurelia Haven</title>
+  <meta name="description" content="Browse boutique rooms and suites at Aurelia Haven with interactive tours and live availability calendars." />
+  <meta property="og:title" content="Rooms & Suites — Aurelia Haven" />
+  <meta property="og:description" content="Explore suites, check real-time availability, and book your stay at Aurelia Haven." />
   <link rel="icon" href="my-app/app/favicon.ico" />
   <link rel="stylesheet" href="css/base-tokens.css" />
   <link rel="stylesheet" href="css/base-reset.css" />
@@ -13,6 +16,8 @@
   <link rel="stylesheet" href="css/component-cards.css" />
   <link rel="stylesheet" href="css/component-forms.css" />
   <link rel="stylesheet" href="css/component-tables.css" />
+  <link rel="stylesheet" href="css/component-modal.css" />
+  <link rel="stylesheet" href="css/page-rooms.css" />
 </head>
 <body>
   <header id="navbar" class="navbar"></header>
@@ -20,7 +25,7 @@
   <main class="container">
     <div class="page-header">
       <h1>Rooms & Suites</h1>
-      <p>Filter by category or dates, then click any room to view its virtual video tour and reserve your stay.</p>
+      <p>Filter by category or dates, inspect room angles and visual calendars, and customize your stay with add-ons.</p>
     </div>
 
     <div class="filter-bar">
@@ -34,76 +39,52 @@
           <option value="Penthouse">Penthouse</option>
         </select>
       </div>
-      <div class="form-group" style="margin:0;">
-        <label for="filterCheckIn">Check-in Date</label>
-        <input type="date" id="filterCheckIn" class="form-control" />
-      </div>
-      <div class="form-group" style="margin:0;">
-        <label for="filterCheckOut">Check-out Date</label>
-        <input type="date" id="filterCheckOut" class="form-control" />
-      </div>
+      <div class="form-group" style="margin:0;"><label for="filterCheckIn">Check-in Date</label><input type="date" id="filterCheckIn" class="form-control" /></div>
+      <div class="form-group" style="margin:0;"><label for="filterCheckOut">Check-out Date</label><input type="date" id="filterCheckOut" class="form-control" /></div>
       <button id="applyFilterBtn" class="btn btn-forest">Check Availability</button>
     </div>
 
     <div id="roomsGrid" class="rooms-grid"></div>
   </main>
 
-  <!-- Room Video Tour & Booking Modal -->
+  <!-- Modal -->
   <div id="roomModal" class="modal-backdrop">
     <div class="modal">
       <button id="closeModalBtn" class="modal-close" aria-label="Close">&times;</button>
       <div class="modal-grid">
         <div>
-          <div class="tour-viewer">
-            <div id="tourSlides"></div>
-            <div class="tour-controls">
-              <span id="tourLabel">Virtual Tour • View 1 / 3</span>
-              <button type="button" id="toggleTourBtn" class="btn btn-primary btn-sm">Pause Tour</button>
-            </div>
-          </div>
+          <div id="tourViewer" class="tour-viewer"></div>
+          <div id="angleSwitcher" class="angle-switcher"></div>
           <div class="modal-left-body">
             <div style="display:flex; justify-content:space-between; align-items:center;">
               <h2 id="modalRoomName" style="font-family:var(--font-serif); color:var(--accent-forest);"></h2>
               <span id="modalRoomPrice" style="font-weight:700; color:var(--accent-gold);"></span>
             </div>
-            <p id="modalRoomDesc" style="color:var(--text-muted); margin:0.65rem 0 1rem;"></p>
+            <p id="modalRoomDesc" style="color:var(--text-muted); margin:0.5rem 0 0.85rem;"></p>
             <div id="modalAmenities"></div>
-            <div style="margin-top:1.1rem;">
-              <strong style="font-size:0.86rem; color:var(--accent-forest);">Already Booked Dates (Locked):</strong>
-              <div id="bookedDatesList" class="booked-dates-list"></div>
-            </div>
+            <div id="modalFloorPlan" class="floorplan-box"></div>
+            <div id="modalCalendar"></div>
           </div>
         </div>
 
         <div class="modal-right-body">
-          <h3 style="font-family:var(--font-serif); color:var(--accent-forest); margin-bottom:1rem;">Reserve This Room</h3>
+          <h3 style="font-family:var(--font-serif); color:var(--accent-forest); margin-bottom:0.85rem;">Reserve This Room</h3>
           <div id="bookingAlert" class="alert"></div>
 
           <form id="bookingForm">
             <div class="form-row">
-              <div class="form-group">
-                <label for="bookCheckIn">From Date</label>
-                <input type="date" id="bookCheckIn" class="form-control" required />
-              </div>
-              <div class="form-group">
-                <label for="bookCheckInTime">Check-in Time</label>
-                <input type="time" id="bookCheckInTime" class="form-control" value="14:00" required />
-              </div>
+              <div class="form-group"><label for="bookCheckIn">From Date</label><input type="date" id="bookCheckIn" class="form-control" required /></div>
+              <div class="form-group"><label for="bookCheckInTime">Check-in Time</label><input type="time" id="bookCheckInTime" class="form-control" value="14:00" required /></div>
+            </div>
+            <div class="form-row">
+              <div class="form-group"><label for="bookCheckOut">To Date</label><input type="date" id="bookCheckOut" class="form-control" required /></div>
+              <div class="form-group"><label for="bookCheckOutTime">Check-out Time</label><input type="time" id="bookCheckOutTime" class="form-control" value="11:00" required /></div>
             </div>
 
-            <div class="form-row">
-              <div class="form-group">
-                <label for="bookCheckOut">To Date</label>
-                <input type="date" id="bookCheckOut" class="form-control" required />
-              </div>
-              <div class="form-group">
-                <label for="bookCheckOutTime">Check-out Time</label>
-                <input type="time" id="bookCheckOutTime" class="form-control" value="11:00" required />
-              </div>
-            </div>
+            <div style="font-size:0.85rem; font-weight:600; margin-top:0.5rem;">Optional Add-Ons</div>
+            <div id="addonsContainer" class="addons-list"></div>
 
             <div id="priceSummary" class="price-summary"></div>
-
             <button type="submit" id="confirmBookingBtn" class="btn btn-primary" style="width:100%;">Confirm Reservation</button>
           </form>
         </div>
@@ -111,9 +92,18 @@
     </div>
   </div>
 
-  <footer>© 2026 Aurelia Haven Boutique Hotel.</footer>
+  <!-- Lightbox -->
+  <div id="photoLightbox" class="lightbox" onclick="closeLightbox()">
+    <button type="button" class="modal-close lightbox-close" aria-label="Close lightbox" onclick="closeLightbox()">&times;</button>
+    <img id="lightboxImg" src="" alt="Full view" />
+  </div>
 
-  <script src="js/data.js"></script>
+  <footer>© 2026 Aurelia Haven Boutique Hotel. All rights reserved.</footer>
+  <script src="js/storage.js"></script>
+  <script src="js/conflict.js"></script>
+  <script src="js/calendar.js"></script>
+  <script src="js/tour.js"></script>
+  <script src="js/pricing.js"></script>
   <script src="js/rooms.js"></script>
 </body>
 </html>

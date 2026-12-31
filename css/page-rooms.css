@@ -1,0 +1,40 @@
+/* Rooms Catalog, Tour Player, Calendar & Add-ons */
+.room-card { background: var(--bg-surface); border: 1px solid var(--border-color); border-radius: var(--radius); overflow: hidden; box-shadow: var(--shadow-sm); transition: transform 0.2s, box-shadow 0.2s; display: flex; flex-direction: column; }
+.room-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-md); }
+.room-img-wrap { position: relative; height: 220px; overflow: hidden; background: var(--bg-sand); }
+.room-img-wrap img { width: 100%; height: 100%; object-fit: cover; transition: opacity 0.3s ease; }
+.price-badge { position: absolute; bottom: 12px; right: 12px; background: rgba(36, 59, 53, 0.92); color: #fff; padding: 0.35rem 0.75rem; border-radius: 6px; font-weight: 700; font-size: 0.9rem; }
+.category-badge { position: absolute; top: 12px; left: 12px; background: var(--bg-surface); color: var(--accent-forest); padding: 0.25rem 0.65rem; border-radius: 999px; font-size: 0.78rem; font-weight: 700; }
+.room-body { padding: 1.25rem; display: flex; flex-direction: column; flex: 1; }
+.room-body h3 { font-family: var(--font-serif); font-size: 1.3rem; color: var(--accent-forest); margin-bottom: 0.35rem; }
+.room-meta { font-size: 0.84rem; color: var(--text-muted); margin-bottom: 0.7rem; }
+.room-desc { font-size: 0.92rem; color: var(--text-muted); margin-bottom: 1.15rem; flex: 1; }
+.room-footer { display: flex; justify-content: space-between; align-items: center; gap: 0.75rem; }
+
+.tour-viewer { position: relative; height: 320px; background: #111; overflow: hidden; }
+.tour-slide { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity 0.6s ease; animation: kenburns 10s linear infinite alternate; cursor: zoom-in; }
+.tour-slide.active { opacity: 1; }
+@keyframes kenburns { from { transform: scale(1); } to { transform: scale(1.1); } }
+.tour-video { width: 100%; height: 100%; object-fit: cover; }
+.angle-switcher { display: flex; gap: 0.4rem; padding: 0.65rem 1.25rem; background: var(--bg-sand); border-bottom: 1px solid var(--border-color); flex-wrap: wrap; }
+.angle-btn { padding: 0.3rem 0.7rem; font-size: 0.8rem; font-weight: 600; border-radius: 6px; border: 1px solid var(--border-color); background: var(--bg-surface); color: var(--text-dark); cursor: pointer; }
+.angle-btn.active { background: var(--accent-forest); color: var(--bg-surface); border-color: var(--accent-forest); }
+
+.cal-box { background: var(--bg-surface); border: 1px solid var(--border-color); border-radius: var(--radius-sm); padding: 0.85rem; margin-top: 0.9rem; }
+.cal-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.6rem; font-weight: 700; font-size: 0.9rem; color: var(--accent-forest); }
+.cal-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px; text-align: center; font-size: 0.78rem; }
+.cal-dow { font-weight: 700; color: var(--text-muted); padding: 0.2rem 0; }
+.cal-day { padding: 0.35rem 0; border-radius: 5px; background: var(--success-bg); color: var(--success); font-weight: 600; }
+.cal-day.booked { background: var(--danger-bg); color: var(--danger); text-decoration: line-through; }
+.cal-day.empty { background: transparent; }
+.cal-legend { display: flex; gap: 1rem; margin-top: 0.6rem; font-size: 0.75rem; color: var(--text-muted); }
+
+.addons-list { display: flex; flex-direction: column; gap: 0.45rem; margin: 0.75rem 0; }
+.addon-item { display: flex; justify-content: space-between; align-items: center; padding: 0.45rem 0.65rem; background: var(--bg-surface); border: 1px solid var(--border-color); border-radius: 6px; font-size: 0.86rem; }
+.addon-item label { display: flex; align-items: center; gap: 0.5rem; margin: 0; font-weight: 500; cursor: pointer; }
+
+.price-summary { background: var(--bg-sand); padding: 0.9rem; border-radius: var(--radius-sm); margin: 0.9rem 0; font-size: 0.88rem; }
+.price-row { display: flex; justify-content: space-between; margin-bottom: 0.25rem; }
+.total-row { display: flex; justify-content: space-between; font-weight: 700; font-size: 1.05rem; color: var(--accent-forest); margin-top: 0.45rem; padding-top: 0.45rem; border-top: 1px solid var(--border-color); }
+
+.floorplan-box { margin-top: 0.9rem; padding: 0.75rem; background: var(--bg-sand); border-radius: var(--radius-sm); font-size: 0.82rem; color: var(--text-muted); }
