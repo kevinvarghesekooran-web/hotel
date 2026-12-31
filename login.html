@@ -4,6 +4,9 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Sign In — Aurelia Haven</title>
+  <meta name="description" content="Sign in or create a guest account at Aurelia Haven, or access the admin portal." />
+  <meta property="og:title" content="Sign In — Aurelia Haven" />
+  <meta property="og:description" content="Guest and admin sign-in for Aurelia Haven." />
   <link rel="icon" href="my-app/app/favicon.ico" />
   <link rel="stylesheet" href="css/base-tokens.css" />
   <link rel="stylesheet" href="css/base-reset.css" />
@@ -12,6 +15,7 @@
   <link rel="stylesheet" href="css/component-buttons.css" />
   <link rel="stylesheet" href="css/component-cards.css" />
   <link rel="stylesheet" href="css/component-forms.css" />
+  <link rel="stylesheet" href="css/page-auth.css" />
 </head>
 <body>
   <header id="navbar" class="navbar"></header>
@@ -22,43 +26,23 @@
         <h1 style="font-size:1.85rem;">Welcome Back</h1>
         <p>Sign in to manage stays or create a new guest account.</p>
       </div>
-
       <div class="tabs">
         <button type="button" class="tab-btn active" data-tab="login">Sign In</button>
         <button type="button" class="tab-btn" data-tab="register">Create Account</button>
       </div>
-
       <div id="authAlert" class="alert"></div>
 
       <form id="loginForm">
-        <div class="form-group">
-          <label for="loginEmail">Email Address</label>
-          <input type="email" id="loginEmail" class="form-control" required placeholder="you@example.com" />
-        </div>
-        <div class="form-group">
-          <label for="loginPassword">Password</label>
-          <input type="password" id="loginPassword" class="form-control" required placeholder="Enter password" />
-        </div>
+        <div class="form-group"><label for="loginEmail">Email Address</label><input type="email" id="loginEmail" class="form-control" required placeholder="you@example.com" /></div>
+        <div class="form-group"><label for="loginPassword">Password</label><input type="password" id="loginPassword" class="form-control" required placeholder="Enter password" /></div>
         <button type="submit" class="btn btn-forest" style="width:100%;">Sign In</button>
       </form>
 
       <form id="registerForm" style="display:none;">
-        <div class="form-group">
-          <label for="regName">Full Name</label>
-          <input type="text" id="regName" class="form-control" required placeholder="e.g. Priya Menon" />
-        </div>
-        <div class="form-group">
-          <label for="regEmail">Email Address</label>
-          <input type="email" id="regEmail" class="form-control" required placeholder="priya@example.com" />
-        </div>
-        <div class="form-group">
-          <label for="regPhone">Phone Number</label>
-          <input type="tel" id="regPhone" class="form-control" required placeholder="+91 98765 43210" />
-        </div>
-        <div class="form-group">
-          <label for="regPassword">Password</label>
-          <input type="password" id="regPassword" class="form-control" required minlength="6" placeholder="Minimum 6 characters" />
-        </div>
+        <div class="form-group"><label for="regName">Full Name</label><input type="text" id="regName" class="form-control" required placeholder="e.g. Priya Menon" /></div>
+        <div class="form-group"><label for="regEmail">Email Address</label><input type="email" id="regEmail" class="form-control" required placeholder="priya@example.com" /></div>
+        <div class="form-group"><label for="regPhone">Phone Number</label><input type="tel" id="regPhone" class="form-control" required placeholder="+91 98765 43210" /></div>
+        <div class="form-group"><label for="regPassword">Password</label><input type="password" id="regPassword" class="form-control" required minlength="6" placeholder="Minimum 6 characters" /></div>
         <button type="submit" class="btn btn-primary" style="width:100%;">Create Guest Account</button>
       </form>
 
@@ -70,9 +54,8 @@
     </div>
   </main>
 
-  <footer>© 2026 Aurelia Haven Boutique Hotel.</footer>
-
-  <script src="js/data.js"></script>
+  <footer>© 2026 Aurelia Haven Boutique Hotel. All rights reserved.</footer>
+  <script src="js/storage.js"></script>
   <script src="js/auth.js"></script>
 </body>
 </html>

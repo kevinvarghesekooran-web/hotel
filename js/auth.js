@@ -1,7 +1,6 @@
 /* =========================================================
-   Aurelia Haven - Login & Registration Logic
+   Aurelia Haven v2 - Login & Registration Controller
    ========================================================= */
-
 document.addEventListener('DOMContentLoaded', () => {
   renderNavbar('login');
 
@@ -26,25 +25,23 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   });
 
+  function redirectAfterAuth(user) {
+    const pendingRoom = localStorage.getItem(STORAGE_KEYS.pendingRoom);
+    if (pendingRoom && user.role === 'guest') {
+      window.location.href = `rooms.html?room=${pendingRoom}`;
+      return;
+    }
+    window.location.href = user.role === 'admin' ? 'admin.html' : 'rooms.html';
+  }
+
   loginForm.addEventListener('submit', e => {
     e.preventDefault();
     const email = document.getElementById('loginEmail').value.trim().toLowerCase();
     const password = document.getElementById('loginPassword').value;
-
-    const users = getUsers();
-    const matched = users.find(u => u.email.toLowerCase() === email && u.password === password);
-
-    if (!matched) {
-      showAlert('Invalid email or password. Please check the demo accounts below.');
-      return;
-    }
-
-    setCurrentUser(matched);
-    if (matched.role === 'admin') {
-      window.location.href = 'admin.html';
-    } else {
-      window.location.href = 'rooms.html';
-    }
+    const matched = AuthService.getUsers().find(u => u.email.toLowerCase() === email && u.password === password);
+    if (!matched) return showAlert('Invalid email or password.');
+    AuthService.setCurrentUser(matched);
+    redirectAfterAuth(matched);
   });
 
   registerForm.addEventListener('submit', e => {
@@ -53,26 +50,17 @@ document.addEventListener('DOMContentLoaded', () => {
     const email = document.getElementById('regEmail').value.trim().toLowerCase();
     const phone = document.getElementById('regPhone').value.trim();
     const password = document.getElementById('regPassword').value;
-
-    const users = getUsers();
-    if (users.some(u => u.email.toLowerCase() === email)) {
-      showAlert('An account with this email already exists.');
-      return;
-    }
+    const users = AuthService.getUsers();
+    if (users.some(u => u.email.toLowerCase() === email)) return showAlert('An account with this email already exists.');
 
     const newUser = {
       id: 'USR-' + Math.floor(1000 + Math.random() * 9000),
-      name,
-      email,
-      phone,
-      password,
-      role: 'guest',
+      name, email, phone, password, role: 'guest',
       createdAt: new Date().toISOString().slice(0, 10)
     };
-
     users.push(newUser);
-    saveUsers(users);
-    setCurrentUser(newUser);
-    window.location.href = 'rooms.html';
+    AuthService.saveUsers(users);
+    AuthService.setCurrentUser(newUser);
+    redirectAfterAuth(newUser);
   });
 });
